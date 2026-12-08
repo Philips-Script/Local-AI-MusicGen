@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.10'
 
-      # 【新增】缓存依赖，防止超时
+      # 【核心优化】缓存依赖，防止每次重新下载几个G的模型导致超时
       - name: Cache pip and huggingface
         uses: actions/cache@v3
         with:
@@ -43,3 +43,12 @@ jobs:
         with:
           name: daily-music
           path: "*.wav"
+
+      # 【新增】将生成的音频文件自动提交并推送到你的 GitHub 仓库
+      - name: Commit and push audio
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add *.wav
+          git diff --staged --quiet || git commit -m "chore: 自动生成今日 AI 音乐"
+          git push
