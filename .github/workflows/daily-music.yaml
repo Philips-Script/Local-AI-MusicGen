@@ -4,21 +4,31 @@ on:
   schedule:
     # 每天北京时间早上 8:00 运行 (UTC 时间 00:00)
     - cron: '0 0 * * *'
-  # 允许手动触发测试
-  workflow_dispatch:
+  workflow_dispatch: # 允许手动触发测试
+
+permissions:
+  contents: write # 需要写入权限以提交生成的音频
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
+
+      # 【新增】缓存依赖，防止超时
+      - name: Cache pip and huggingface
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: ${{ runner.os }}-musicgen-${{ hashFiles('requirements.txt') }}
 
       - name: Install dependencies
         run: |
@@ -29,7 +39,7 @@ jobs:
         run: python generate_music.py
 
       - name: Upload generated audio
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: daily-music
           path: "*.wav"
