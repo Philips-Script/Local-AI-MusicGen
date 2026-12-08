@@ -6,10 +6,10 @@ import scipy.io.wavfile
 
 # 1. 定义提示词池
 prompts = [
-    "cyberpunk synthwave, electronic, upbeat",
-    "lo-fi hip hop beat, relaxing, study music",
-    "epic orchestral, cinematic, dramatic",
-    "ambient space music, slow, atmospheric"
+    "canon rock, distorted electric guitar, fast rock drums, energetic, 190 bpm, instrumental",
+    "canon in D major, electronic dance, DJ remix, heavy bass, upbeat",
+    "japanese anime opening, upbeat, sweet female vocal, cheerful",
+    "epic orchestral, cinematic, dramatic"
 ]
 prompt = prompts[datetime.now().day % len(prompts)]
 
@@ -21,7 +21,7 @@ model = MusicgenForConditionalGeneration.from_pretrained("facebook/musicgen-smal
 # 3. 生成音频 (开启采样模式提升音质)
 inputs = processor(text=[prompt], padding=True, return_tensors="pt")
 # 增加 do_sample=True 和 temperature 参数让音乐更好听
-audio_values = model.generate(**inputs, max_new_tokens=512, do_sample=True, temperature=1.0)
+audio_values = model.generate(**inputs, max_new_tokens=1500, do_sample=True, temperature=1.0)
 
 # 4. 保存为 WAV 文件
 filename = f"music_{datetime.now().strftime('%Y%m%d')}.wav"
