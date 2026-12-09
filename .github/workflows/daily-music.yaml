@@ -35,8 +35,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run music generation script
-        run: python generate_music.py
+     - name: Run music generation script
+       env:
+         # 把 JerryC 的灵魂咒语写死在这里
+         MUSIC_PROMPT: "Neoclassical metal, JerryC style, high-gain electric guitar lead, shredding guitar solo, double bass drum, fast tempo, energetic, instrumental, Canon in D chord progression"
+       run: python generate_music.py
 
       - name: Upload generated audio
         uses: actions/upload-artifact@v4
